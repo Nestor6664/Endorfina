@@ -36,7 +36,9 @@ internal class Formularz : Form
             DialogResult = DialogResult.OK;
         }, true);
         CancelButton = Przycisk(this, "Anuluj", 200, y + 16, 164, () => DialogResult = DialogResult.Cancel);
+        Icon = parent.Icon;
         return ShowDialog(parent) == DialogResult.OK;
     }
 }
+
 

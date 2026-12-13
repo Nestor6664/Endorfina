@@ -18,6 +18,7 @@ public class Recepcja : Form
     public Recepcja(Klub klub)
     {
         this.klub = klub;
+        Icon = new Icon(typeof(Recepcja), "Endorfina.ico");
         Text = "Endorfina  /  Recepcja";
         ClientSize = new Size(1100, 660);
         FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -246,3 +247,4 @@ public class Recepcja : Form
         }), wypisz ? "Wypisz" : "Zapisz")) Odswiez(z.Id);
     }
 }
+
