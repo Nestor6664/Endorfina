@@ -15,7 +15,7 @@ internal static class Serwer
             "Endorfina", "MySQL");
         string plik = Path.Combine(folder, "app.txt");
         if (!File.Exists(plik))
-            throw new InvalidOperationException("Skonfiguruj serwer MySQL i zmienną ENDORFINA_MYSQL zgodnie z README.md.");
+            throw new InvalidOperationException("Skonfiguruj serwer MySQL i zmienną ENDORFINA_MYSQL zgodnie z rozdziałem 3 dokumentacji.");
 
         if (!Dziala())
         {
