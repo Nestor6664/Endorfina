@@ -1,5 +1,5 @@
 using static Endorfina.Styl;
-using Microsoft.Data.Sqlite;
+using MySqlConnector;
 
 namespace Endorfina;
 
@@ -118,9 +118,10 @@ public class Recepcja : Form
     private bool Proba(Action akcja)
     {
         try { akcja(); return true; }
-        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode == 2067)
+        catch (MySqlException ex) when (ex.Number == 1062)
         { MessageBox.Show("Telefon jest zajęty lub termin koliduje z salą albo instruktorem.", "Endorfina"); }
-        catch (SqliteException) { MessageBox.Show("Sprawdź powiązane zapisy, historię wizyt i dostęp do bazy.", "Endorfina"); }
+        catch (MySqlException ex) when (ex.Number == 1644) { MessageBox.Show(ex.Message, "Endorfina"); }
+        catch (MySqlException) { MessageBox.Show("Sprawdź powiązane zapisy, historię wizyt i dostęp do bazy.", "Endorfina"); }
         catch (InvalidOperationException ex) { MessageBox.Show(ex.Message, "Endorfina"); }
         return false;
     }

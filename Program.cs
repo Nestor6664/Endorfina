@@ -8,9 +8,7 @@ internal static class Program
         ApplicationConfiguration.Initialize();
         try
         {
-            string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Endorfina");
-            Directory.CreateDirectory(folder);
-            using var baza = new Baza(Path.Combine(folder, "klub.db"));
+            using var baza = new Baza(Serwer.Polaczenie());
             Application.Run(new Recepcja(new Klub(baza)));
         }
         catch (Exception ex) { MessageBox.Show(ex.Message, "Endorfina"); }
