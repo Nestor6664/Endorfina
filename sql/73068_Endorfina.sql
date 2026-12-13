@@ -119,8 +119,8 @@ DELIMITER ;
 
 START TRANSACTION;
 INSERT INTO klienci(imie,nazwisko,telefon) VALUES
- ('Anna','Kowalska','000000001'),('Piotr','Nowak','000000002'),
- ('Julia','Mazur','000000003');
+ ('Daria','Szeliga','518372946'),('Kamil','Róg','731428695'),
+ ('Iga','Bury','663195827');
 INSERT INTO typy_karnetow(nazwa,limit_wejsc,cena) VALUES
  ('Miesięczny',NULL,149),('Pakiet 8',8,119);
 INSERT INTO karnety(klient_id,typ_id,od,do_dnia) VALUES
@@ -133,7 +133,7 @@ INSERT INTO wejscia(karnet_id,czas) VALUES
  (2,'2026-12-02 12:00'),(2,'2026-12-04 10:00'),
  (1,'2026-12-05 13:15');
 INSERT INTO instruktorzy(imie,nazwisko) VALUES
- ('Marta','Lis'),('Jan','Król');
+ ('Jagoda','Sowa'),('Patryk','Kuźma');
 INSERT INTO sale(nazwa,pojemnosc) VALUES ('Studio A',2),('Sala B',12);
 INSERT INTO zajecia(nazwa,minuty) VALUES ('Pilates',45),('Joga',60);
 INSERT INTO terminy(zajecia_id,instruktor_id,sala_id,start_at,miejsca)

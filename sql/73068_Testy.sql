@@ -39,7 +39,7 @@ WHERE termin_id=1 ORDER BY klient_id;
 CALL proba_endorfina(3);
 SELECT COUNT(*) AS zapisani FROM zapisy WHERE termin_id=1;
 -- T4
-UPDATE klienci SET telefon='000000009' WHERE id=2;
+UPDATE klienci SET telefon='731428965' WHERE id=2;
 SELECT id,nazwisko,telefon FROM klienci WHERE id=2;
 -- T5
 CALL proba_endorfina(5);
