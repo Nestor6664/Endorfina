@@ -26,8 +26,8 @@ public class Klub(Baza baza)
         SELECT k.id,k.koniec,k.limitWejsc-count(w.id)
         FROM Karnety k LEFT JOIN Wizyty w ON w.karnet=k.id
         WHERE k.klient=@p0 GROUP BY k.id ORDER BY k.id DESC LIMIT 1
-        """, r => r.IsDBNull(2) ? new Miesieczny(r.GetInt64(0),r.GetDateTime(1))
-                              : new Wejsciowy(r.GetInt64(0),r.GetDateTime(1),r.GetInt32(2)), klient).FirstOrDefault();
+        """, r => r.IsDBNull(2) ? new Miesieczny(r.GetInt64(0), r.GetDateTime(1))
+                              : new Wejsciowy(r.GetInt64(0), r.GetDateTime(1), r.GetInt32(2)), klient).FirstOrDefault();
 
     public void Wydaj(long klient, bool pakiet) => baza.Zapisz(() =>
     {
@@ -48,15 +48,15 @@ public class Klub(Baza baza)
         SELECT w.czas,c.nazwa,k.limitWejsc FROM Wizyty w
         JOIN Karnety k ON w.karnet=k.id JOIN Klienci c ON c.id=k.klient ORDER BY w.id DESC
         """, r => new Wizyta(r.GetDateTime(0).ToString("dd.MM.yyyy   HH:mm:ss"),
-            r.GetString(1),r.IsDBNull(2) ? "Miesięczny" : "8 wejść"));
+            r.GetString(1), r.IsDBNull(2) ? "Miesięczny" : "8 wejść"));
 
     public List<Zajecia> Grafik() => baza.Lista("SELECT * FROM Zajecia ORDER BY termin",
-        r => new Zajecia(r.GetInt64(0),r.GetString(1),r.GetString(2),r.GetString(3),r.GetDateTime(4),r.GetInt32(5)));
+        r => new Zajecia(r.GetInt64(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetDateTime(4), r.GetInt32(5)));
 
     public void DodajZajecia(string nazwa, string instruktor, string sala, DateTime termin, int limit)
     {
         termin = termin.Date.AddHours(termin.Hour).AddMinutes(termin.Minute);
-        if (termin <= DateTime.Now || new[]{nazwa,instruktor,sala}.Any(string.IsNullOrWhiteSpace))
+        if (termin <= DateTime.Now || new[] { nazwa, instruktor, sala }.Any(string.IsNullOrWhiteSpace))
             throw new InvalidOperationException("Uzupełnij pola i wybierz przyszły termin.");
         baza.Wykonaj("INSERT INTO Zajecia(nazwa,instruktor,sala,termin,miejsca) VALUES(@p0,@p1,@p2,@p3,@p4)",
             nazwa.Trim(), instruktor.Trim(), sala.Trim(), termin, limit);
@@ -64,7 +64,7 @@ public class Klub(Baza baza)
 
     public List<Uczestnik> Uczestnicy(long id) => baza.Lista("""
         SELECT k.id,k.nazwa FROM Zapisy z JOIN Klienci k ON k.id=z.klient WHERE z.zajecia=@p0
-        """, r => new Uczestnik(r.GetInt64(0),r.GetString(1)), id);
+        """, r => new Uczestnik(r.GetInt64(0), r.GetString(1)), id);
 
     public void Zapisz(Zajecia zajecia, long klient) => baza.Zapisz(() =>
     {

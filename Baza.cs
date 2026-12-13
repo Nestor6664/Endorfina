@@ -10,7 +10,7 @@ public sealed class Baza : IDisposable
     public Baza(string plik)
     {
         db = new SqliteConnection(new SqliteConnectionStringBuilder
-            { DataSource = plik, ForeignKeys = true }.ToString());
+        { DataSource = plik, ForeignKeys = true }.ToString());
         db.Open();
         Zapisz(() =>
         {
@@ -45,7 +45,7 @@ public sealed class Baza : IDisposable
         cmd.ExecuteNonQuery();
     }
 
-    public List<T> Lista<T>(string sql, Func<SqliteDataReader,T> mapuj, params object[] dane)
+    public List<T> Lista<T>(string sql, Func<SqliteDataReader, T> mapuj, params object[] dane)
     {
         using var cmd = Polecenie(sql, dane);
         using var reader = cmd.ExecuteReader();
